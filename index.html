@@ -4,531 +4,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroVPN — Premium VPN</title>
-
+<title>NeuroVPN — Личный кабинет</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080811;color:white;
+ font-family:Arial,sans-serif;min-height:100vh
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: #080811;
-  color: #fff;
-  font-family: Arial, sans-serif;
+header{
+ height:80px;padding:0 8%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#0c0b18;border-bottom:1px solid #29243c
 }
-
-header {
-  min-height: 85px;
-  padding: 15px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #29243c;
-  background: #0c0b18;
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+nav{display:flex;gap:25px;align-items:center}
+a{color:#ddd;text-decoration:none}
+button{
+ border:0;cursor:pointer;color:white;font-weight:bold;
+ border-radius:10px;padding:13px 22px;
+ background:linear-gradient(100deg,#7042d7,#a855f7)
 }
-
-.logo {
-  font-size: 27px;
-  font-weight: 800;
-  color: #a78bfa;
+button:hover{opacity:.88}
+.hero{
+ min-height:520px;padding:90px 20px;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;
+ background:radial-gradient(ellipse at center,#38246d 0%,#141024 40%,#080811 78%)
 }
-
-nav a {
-  margin-left: 20px;
-  color: #ddd;
-  text-decoration: none;
+.tag{color:#c4b5fd;border:1px solid #6746a5;
+ border-radius:30px;padding:10px 20px;margin-bottom:28px}
+h1{font-size:clamp(42px,7vw,72px);margin-bottom:20px}
+h1 span{color:#a78bfa}
+.hero p{color:#bbb5d0;font-size:18px;line-height:1.7;max-width:580px}
+section{padding:75px 8%;text-align:center}
+h2{font-size:34px;margin-bottom:15px}
+.subtitle{color:#aaa4bd;margin-bottom:35px}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:22px}
+.card{
+ width:290px;padding:32px 24px;
+ background:linear-gradient(145deg,#19162b,#100f1b);
+ border:1px solid #393052;border-radius:20px
 }
-
-nav a:hover { color: #a78bfa; }
-
-.hero {
-  min-height: 600px;
-  padding: 100px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    #38246d 0%,
-    #141024 35%,
-    #080811 75%
-  );
+.card h3{font-size:23px;margin-bottom:15px}
+.card p{color:#b8b1cb;line-height:1.7}
+.price{font-size:30px;color:#c4b5fd;margin:22px 0;font-weight:bold}
+.auth-wrap{padding:65px 15px;display:flex;justify-content:center}
+.panel{
+ width:100%;max-width:440px;padding:32px;
+ background:#151326;border:1px solid #49366e;border-radius:20px
 }
-
-.tag {
-  color: #c4b5fd;
-  border: 1px solid #6746a5;
-  border-radius: 30px;
-  padding: 10px 20px;
-  margin-bottom: 30px;
+.panel h2{text-align:center;font-size:28px}
+.panel>p{text-align:center;color:#aaa4bd;margin:12px 0 25px}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{flex:1;background:#29243c}
+.tabs button.active{background:linear-gradient(100deg,#7042d7,#a855f7)}
+.field{text-align:left;margin-bottom:17px}
+.field label{display:block;color:#d6d0e7;margin-bottom:8px}
+.field input{
+ width:100%;padding:14px;background:#0b0a15;
+ border:1px solid #403657;border-radius:9px;
+ color:white;font-size:15px;outline:none
 }
-
-.hero h1 {
-  font-size: clamp(42px, 7vw, 76px);
-  line-height: 1.1;
-  margin-bottom: 25px;
+.field input:focus{border-color:#a78bfa}
+.full{width:100%;margin-top:5px}
+.message{margin-top:16px;font-size:14px;line-height:1.5;text-align:center;color:#c4b5fd}
+.hidden{display:none!important}
+.account-info{
+ margin:20px 0;padding:18px;background:#0c0b18;
+ border:1px solid #393052;border-radius:12px;text-align:left;
+ line-height:2
 }
-
-.hero h1 span { color: #a78bfa; }
-
-.hero p {
-  max-width: 600px;
-  color: #bbb5d0;
-  font-size: 18px;
-  line-height: 1.7;
+.account-info span{color:#c4b5fd}
+.status{color:#a78bfa;font-weight:bold}
+footer{
+ padding:30px;text-align:center;color:#89839e;
+ border-top:1px solid #29243c
 }
-
-.btn {
-  display: inline-block;
-  padding: 15px 30px;
-  margin-top: 20px;
-  background: linear-gradient(100deg, #7042d7, #a855f7);
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 35px #a855f799;
-}
-
-section {
-  padding: 85px 8%;
-  text-align: center;
-}
-
-section h2 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.subtitle {
-  color: #aaa4bd;
-  margin-bottom: 35px;
-}
-
-.cards {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.card {
-  width: 290px;
-  padding: 35px 25px;
-  background: linear-gradient(145deg, #19162b, #100f1b);
-  border: 1px solid #393052;
-  border-radius: 20px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #9867f5;
-}
-
-.card h3 {
-  font-size: 23px;
-  margin-bottom: 15px;
-}
-
-.card p {
-  color: #b8b1cb;
-  line-height: 1.7;
-}
-
-.price {
-  color: #c4b5fd;
-  font-size: 32px;
-  margin: 25px 0;
-  font-weight: bold;
-}
-
-/* Авторизация */
-
-.auth-card {
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  padding: 35px;
-  background: linear-gradient(145deg, #19162b, #100f1b);
-  border: 1px solid #6746a5;
-  border-radius: 20px;
-  text-align: left;
-}
-
-.auth-card h3 {
-  text-align: center;
-  font-size: 26px;
-  margin-bottom: 25px;
-}
-
-.auth-card label {
-  display: block;
-  margin: 15px 0 8px;
-  color: #c4b5fd;
-}
-
-.auth-card input {
-  width: 100%;
-  padding: 14px;
-  background: #080811;
-  color: white;
-  border: 1px solid #393052;
-  border-radius: 9px;
-  outline: none;
-}
-
-.auth-card input:focus {
-  border-color: #a78bfa;
-}
-
-.auth-card .btn {
-  width: 100%;
-  margin-top: 22px;
-}
-
-.switch {
-  text-align: center;
-  margin-top: 22px;
-  color: #aaa4bd;
-  font-size: 14px;
-}
-
-.switch a {
-  color: #a78bfa;
-  cursor: pointer;
-}
-
-.message {
-  margin-top: 18px;
-  color: #c4b5fd;
-  text-align: center;
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-.hidden { display: none !important; }
-
-.account-info {
-  color: #c4b5fd;
-  line-height: 2.2;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  padding: 35px;
-  text-align: center;
-  color: #89839e;
-  border-top: 1px solid #29243c;
-}
-
-@media(max-width: 650px) {
-  header { padding: 20px 5%; }
-  nav a { margin-left: 10px; font-size: 13px; }
-  section { padding: 60px 5%; }
-  .hero { min-height: 500px; }
-  .auth-card { padding: 25px 20px; }
+@media(max-width:650px){
+ header{padding:0 5%}nav{gap:12px}
+ nav a{font-size:13px}
+ section{padding:55px 5%}
+ .panel{padding:23px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">NeuroVPN</div>
-  <nav>
-    <a href="#about">О сервисе</a>
-    <a href="#plans">Тарифы</a>
-    <a href="#account">Аккаунт</a>
-  </nav>
+ <div class="logo">NeuroVPN</div>
+ <nav>
+  <a href="#about">О сервисе</a>
+  <a href="#plans">Тарифы</a>
+  <a href="#account">Аккаунт</a>
+ </nav>
 </header>
 
 <main>
-
 <div class="hero">
-  <div class="tag">NEUROVPN · НОВЫЙ ПРОЕКТ</div>
-  <h1>Интернет без<br><span>границ</span></h1>
-  <p>
-    Современный проект VPN с акцентом
-    на удобство, приватность и простоту.
-  </p>
-  <a class="btn" href="#plans">Начать</a>
+ <div class="tag">NEUROVPN · PREMIUM PROJECT</div>
+ <h1>Интернет без<br><span>границ</span></h1>
+ <p>Современный проект VPN с акцентом на удобство,
+ приватность и простоту.</p>
+ <button onclick="document.querySelector('#account').scrollIntoView({behavior:'smooth'})">
+  Начать
+ </button>
 </div>
 
 <section id="about">
-  <h2>Почему NeuroVPN?</h2>
-  <p class="subtitle">
-    Продуманный сервис для повседневного использования
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Приватность</h3>
-      <p>Внимание к защите персональных данных.</p>
-    </div>
-
-    <div class="card">
-      <h3>Удобство</h3>
-      <p>Понятный интерфейс для разных устройств.</p>
-    </div>
-
-    <div class="card">
-      <h3>Простота</h3>
-      <p>Минималистичный и современный дизайн.</p>
-    </div>
-  </div>
+ <h2>Почему NeuroVPN?</h2>
+ <p class="subtitle">Продуманный сервис для повседневного использования</p>
+ <div class="cards">
+  <div class="card"><h3>Приватность</h3><p>Внимание к защите персональных данных.</p></div>
+  <div class="card"><h3>Удобство</h3><p>Понятный интерфейс для разных устройств.</p></div>
+  <div class="card"><h3>Простота</h3><p>Минималистичный и современный дизайн.</p></div>
+ </div>
 </section>
 
 <section id="plans">
-  <h2>Тарифы</h2>
-  <p class="subtitle">Выбери подходящий вариант</p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Free</h3>
-      <p>Демонстрационная версия</p>
-      <div class="price">0 ₽</div>
-      <p>Без настоящего VPN-подключения</p>
-      <a class="btn" href="#account">Создать аккаунт</a>
-    </div>
-
-    <div class="card">
-      <h3>Premium</h3>
-      <p>Расширенный тариф</p>
-      <div class="price">Скоро</div>
-      <p>Подготовка к запуску</p>
-    </div>
+ <h2>Тарифы</h2>
+ <p class="subtitle">Выбери подходящий вариант</p>
+ <div class="cards">
+  <div class="card">
+   <h3>Free</h3><p>Базовый тариф</p>
+   <div class="price">0 ₽</div>
+   <p>Демонстрационная версия. Без настоящего VPN-подключения.</p>
   </div>
+  <div class="card">
+   <h3>Premium</h3><p>Расширенный тариф</p>
+   <div class="price">Скоро</div>
+   <p>Подготовка к запуску.</p>
+  </div>
+ </div>
 </section>
 
 <section id="account">
-  <h2>Аккаунт NeuroVPN</h2>
-  <p class="subtitle">Войди или создай новый аккаунт</p>
+ <h2>Аккаунт NeuroVPN</h2>
+ <p class="subtitle">Войди или создай свой аккаунт</p>
 
-  <div class="auth-card" id="authBox">
+ <div class="auth-wrap">
+  <div class="panel" id="authPanel">
+   <h2 id="formTitle">Добро пожаловать</h2>
+   <p id="formSubtitle">Войди в свой аккаунт NeuroVPN</p>
 
-    <form id="registerForm">
-      <h3>Регистрация</h3>
+   <div class="tabs">
+    <button id="loginTab" class="active" type="button" onclick="showLogin()">Вход</button>
+    <button id="registerTab" type="button" onclick="showRegister()">Регистрация</button>
+   </div>
 
-      <label for="regEmail">Электронная почта</label>
-      <input id="regEmail" type="email"
-        placeholder="Введите почту" required>
-
-      <label for="regPassword">Пароль</label>
-      <input id="regPassword" type="password"
-        placeholder="Минимум 6 символов"
-        minlength="6" required>
-
-      <button class="btn" type="submit">
-        Зарегистрироваться
-      </button>
-
-      <div class="switch">
-        Уже есть аккаунт?
-        <a id="showLogin">Войти</a>
-      </div>
-    </form>
-
-    <form id="loginForm" class="hidden">
-      <h3>Вход</h3>
-
-      <label for="loginEmail">Электронная почта</label>
-      <input id="loginEmail" type="email"
-        placeholder="Введите почту" required>
-
-      <label for="loginPassword">Пароль</label>
-      <input id="loginPassword" type="password"
-        placeholder="Введите пароль" required>
-
-      <button class="btn" type="submit">
-        Войти
-      </button>
-
-      <div class="switch">
-        Нет аккаунта?
-        <a id="showRegister">Регистрация</a>
-      </div>
-    </form>
-
-    <div id="authMessage" class="message"
-      role="status" aria-live="polite"></div>
-  </div>
-
-  <div class="auth-card hidden" id="profileBox">
-    <h3>Личный кабинет</h3>
-
-    <div class="account-info">
-      <p>Почта: <span id="profileEmail"></span></p>
-      <p>Тариф: <span id="profilePlan">Free</span></p>
-      <p>Статус: <span id="profileStatus">Демо-аккаунт</span></p>
+   <form id="authForm">
+    <div class="field">
+     <label for="email">Электронная почта</label>
+     <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
     </div>
-
-    <button class="btn" id="logoutBtn">
-      Выйти из аккаунта
-    </button>
+    <div class="field">
+     <label for="password">Пароль</label>
+     <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов">
+    </div>
+    <button class="full" id="submitButton" type="submit">Войти</button>
+   </form>
+   <div class="message" id="message" role="status"></div>
   </div>
-</section>
 
+  <div class="panel hidden" id="profilePanel">
+   <h2>Личный кабинет</h2>
+   <p>Добро пожаловать в NeuroVPN!</p>
+   <div class="account-info">
+    <div>Почта: <span id="userEmail"></span></div>
+    <div>Тариф: <span>Free</span></div>
+    <div>Статус: <span class="status">Аккаунт активен</span></div>
+   </div>
+   <button class="full" type="button" onclick="logout()">Выйти из аккаунта</button>
+   <div class="message" id="profileMessage"></div>
+  </div>
+ </div>
+</section>
 </main>
 
-<footer>
-  © 2026 NeuroVPN. Демонстрационный проект.
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>© 2026 NeuroVPN. Демонстрационный проект.</footer>
 
 <script>
-const SUPABASE_URL =
-  "https://qkfqnbndbybdlmdrjfsu.supabase.co";
+const SUPABASE_URL = 'https://qkfqnbndbybdlmdrjfsu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_BSFMnej-QrZ-A4lB-W6Evw_Q2nChWlH';
 
-const SUPABASE_KEY =
-  "sb_publishable_BSFMnej-QrZ-A4lB-W6Evw_Q2nChWlH";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let mode = 'login';
 
-const registerForm = document.getElementById("registerForm");
-const loginForm = document.getElementById("loginForm");
-const authBox = document.getElementById("authBox");
-const profileBox = document.getElementById("profileBox");
-const authMessage = document.getElementById("authMessage");
+const authPanel = document.getElementById('authPanel');
+const profilePanel = document.getElementById('profilePanel');
+const message = document.getElementById('message');
 
-function showMessage(message) {
-  authMessage.textContent = message;
+function showLogin(){
+ mode='login';
+ document.getElementById('formTitle').textContent='Добро пожаловать';
+ document.getElementById('formSubtitle').textContent='Войди в свой аккаунт NeuroVPN';
+ document.getElementById('submitButton').textContent='Войти';
+ document.getElementById('loginTab').classList.add('active');
+ document.getElementById('registerTab').classList.remove('active');
+ document.getElementById('password').autocomplete='current-password';
+ message.textContent='';
 }
 
-document.getElementById("showLogin").onclick = () => {
-  registerForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
-  showMessage("");
-};
-
-document.getElementById("showRegister").onclick = () => {
-  loginForm.classList.add("hidden");
-  registerForm.classList.remove("hidden");
-  showMessage("");
-};
-
-registerForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-
-  showMessage("Создаём аккаунт...");
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    showMessage("Ошибка: " + error.message);
-    return;
-  }
-
-  if (data.session) {
-    showMessage("Регистрация успешна!");
-    await updateAccount(data.session.user);
-  } else {
-    showMessage(
-      "Аккаунт создан. Проверь почту и подтверди регистрацию, если это требуется."
-    );
-  }
-});
-
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  showMessage("Выполняем вход...");
-
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-  if (error) {
-    showMessage("Ошибка входа: " + error.message);
-    return;
-  }
-
-  showMessage("Вход выполнен!");
-  await updateAccount(data.user);
-});
-
-async function updateAccount(user) {
-  if (!user) return;
-
-  document.getElementById("profileEmail").textContent =
-    user.email || "Не указана";
-
-  document.getElementById("profilePlan").textContent = "Free";
-  document.getElementById("profileStatus").textContent =
-    "Аккаунт создан";
-
-  authBox.classList.add("hidden");
-  profileBox.classList.remove("hidden");
-
-  // Дополнительная загрузка профиля из базы
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("*")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (!error && data) {
-    document.getElementById("profilePlan").textContent =
-      data["план"] || "Free";
-
-    document.getElementById("profileStatus").textContent =
-      data.subscription_status || "Аккаунт создан";
-  }
+function showRegister(){
+ mode='register';
+ document.getElementById('formTitle').textContent='Создать аккаунт';
+ document.getElementById('formSubtitle').textContent='Регистрация в NeuroVPN';
+ document.getElementById('submitButton').textContent='Зарегистрироваться';
+ document.getElementById('registerTab').classList.add('active');
+ document.getElementById('loginTab').classList.remove('active');
+ document.getElementById('password').autocomplete='new-password';
+ message.textContent='';
 }
 
-document.getElementById("logoutBtn").onclick = async () => {
-  const { error } = await supabaseClient.auth.signOut();
+function showProfile(user){
+ authPanel.classList.add('hidden');
+ profilePanel.classList.remove('hidden');
+ document.getElementById('userEmail').textContent=user.email || 'Не указана';
+}
 
-  if (error) {
-    alert("Ошибка выхода: " + error.message);
-    return;
+function showAuth(){
+ profilePanel.classList.add('hidden');
+ authPanel.classList.remove('hidden');
+}
+
+document.getElementById('authForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const submit=document.getElementById('submitButton');
+
+ submit.disabled=true;
+ submit.textContent='Подождите...';
+ message.textContent='';
+
+ try{
+  if(mode==='register'){
+   const {data,error}=await db.auth.signUp({email,password});
+   if(error) throw error;
+
+   if(data.session){
+    showProfile(data.user);
+   }else{
+    message.textContent='Регистрация почти завершена! Проверь почту и подтверди адрес, затем войди в аккаунт.';
+   }
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   showProfile(data.user);
   }
-
-  profileBox.classList.add("hidden");
-  authBox.classList.remove("hidden");
-  registerForm.classList.remove("hidden");
-  loginForm.classList.add("hidden");
-  showMessage("Ты вышел из аккаунта.");
-};
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (session?.user) {
-    updateAccount(session.user);
-  } else {
-    profileBox.classList.add("hidden");
-    authBox.classList.remove("hidden");
-  }
+ }catch(error){
+  message.textContent='Ошибка: '+error.message;
+ }finally{
+  submit.disabled=false;
+  submit.textContent=mode==='login'?'Войти':'Зарегистрироваться';
+ }
 });
 
+async function logout(){
+ const {error}=await db.auth.signOut();
+ if(error){
+  document.getElementById('profileMessage').textContent='Ошибка выхода: '+error.message;
+  return;
+ }
+ showAuth();
+ document.getElementById('authForm').reset();
+ showLogin();
+}
+
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  message.textContent='Ошибка подключения: '+error.message;
+  return;
+ }
+ if(data.session){
+  showProfile(data.session.user);
+ }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  showProfile(session.user);
+ }else if(event==='SIGNED_OUT'){
+  showAuth();
+ }
+});
+
+init();
 </script>
-
 </body>
 </html>
+
